@@ -39,10 +39,10 @@
   .card b { display:block; color:var(--ink); font-size:17px; }
   .card span { color:var(--muted); font-size:14px; }
   .card .arrow { color:var(--ink); font-size:18px; flex-shrink:0; }
-  .card.primary { background:var(--ink); border-color:var(--ink); }
-  .card.primary b, .card.primary .arrow { color:#fff; }
-  .card.primary span { color:#bbb; }
+  .card.primary { background:var(--soft); border-color:var(--soft); }
+  .card.primary:hover { border-color:var(--ink); }
 
+  h2 .total { margin-left:6px; color:var(--ink); font-weight:600; letter-spacing:0; }
   .exp { list-style:none; margin:0; padding:0; }
   .exp li { display:flex; justify-content:space-between; gap:16px; padding:12px 0; border-bottom:1px solid var(--line); font-size:15px; }
   .exp li:last-child { border-bottom:0; }
@@ -102,11 +102,11 @@
     </a>
   </div>
 
-  <h2>경력</h2>
+  <h2>경력 <span class="total">총 4년 3개월</span></h2>
   <ul class="exp">
-    <li><div><b>아이브코리아</b> <span class="what">· 백엔드 개발자</span></div><span class="when">2023.02 – 2026.05</span></li>
-    <li><div><b>뉴럴웍스랩</b> <span class="what">· AI Engineer</span></div><span class="when">2021.06 – 2022.02</span></li>
-    <li><div><b>한국전자통신연구원</b> <span class="what">· 인턴</span></div><span class="when">2021.01 – 2021.02</span></li>
+    <li><div><b>아이브코리아</b> <span class="what">· 백엔드 개발자</span></div><span class="when">2023.02 – 2026.05 · 3년 4개월</span></li>
+    <li><div><b>뉴럴웍스랩</b> <span class="what">· AI Engineer</span></div><span class="when">2021.06 – 2022.02 · 9개월</span></li>
+    <li><div><b>한국전자통신연구원</b> <span class="what">· 인턴</span></div><span class="when">2021.01 – 2021.02 · 2개월</span></li>
   </ul>
 
   <h2>기술 · 자격증</h2>
