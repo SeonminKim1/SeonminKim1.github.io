@@ -13,10 +13,10 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23111'/><text x='32' y='43' font-size='30' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'>SM</text></svg>">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <style>
-  :root { --ink:#111; --text:#333; --muted:#888; --line:#e8e8e8; --soft:#f6f6f6;
+  :root { --ink:#111; --text:#333; --muted:#888; --line:#e6e8eb; --soft:#f6f6f6; --bg:#f7f8fa; --accent:#2b4c7e; --accent-soft:#eaf0f8; --accent-line:#c9d6e8;
     --font:"Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
   * { box-sizing:border-box; }
-  body { margin:0; font-family:var(--font); color:var(--text); background:#fff; letter-spacing:-0.01em; line-height:1.7; }
+  body { margin:0; font-family:var(--font); color:var(--text); background:var(--bg); letter-spacing:-0.01em; line-height:1.7; }
   a { color:inherit; text-decoration:none; }
   main { max-width:680px; margin:0 auto; padding:72px 24px 48px; }
 
@@ -26,7 +26,7 @@
   .role { margin:2px 0 0; color:var(--muted); font-size:15px; }
   .contact { margin-top:8px; display:flex; flex-wrap:wrap; gap:6px 16px; font-size:14px; }
   .contact a { color:var(--text); border-bottom:1px solid var(--line); }
-  .contact a:hover { border-color:var(--ink); }
+  .contact a:hover { color:var(--accent); border-color:var(--accent); }
 
   .intro { margin:36px 0 0; font-size:15.5px; color:var(--text); }
 
@@ -34,36 +34,39 @@
 
   .cards { display:grid; gap:12px; }
   .card { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:20px 22px;
-    border:1px solid var(--line); border-radius:14px; transition:border-color .15s, transform .15s, box-shadow .15s; }
-  .card:hover { border-color:var(--ink); transform:translateY(-1px); box-shadow:0 6px 18px rgba(0,0,0,.05); }
+    background:#fff; border:1px solid var(--line); border-radius:14px; transition:border-color .15s, transform .15s, box-shadow .15s; }
+  .card:hover { border-color:var(--accent); transform:translateY(-1px); box-shadow:0 6px 18px rgba(43,76,126,.08); }
   .card b { display:block; color:var(--ink); font-size:17px; }
   .card span { color:var(--muted); font-size:14px; }
   .card .arrow { color:var(--ink); font-size:18px; flex-shrink:0; }
-  .card.primary { background:#eceef1; border-color:#eceef1; }
-  .card.primary:hover { border-color:var(--ink); }
+  .card.primary { background:var(--accent-soft); border-color:var(--accent-line); }
+  .card.primary b, .card.primary .arrow { color:var(--accent); }
 
   h2.split { display:flex; justify-content:space-between; align-items:baseline; }
   h2 .total { color:var(--ink); font-weight:600; letter-spacing:0; }
-  .exp { list-style:none; margin:0; padding:0; }
-  .exp li { display:flex; justify-content:space-between; gap:16px; padding:12px 0; border-bottom:1px solid var(--line); font-size:15px; }
+  .exp { list-style:none; margin:0; padding:4px 22px; background:#fff; border:1px solid var(--line); border-radius:14px; }
+  .exp li { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:14px 0; border-bottom:1px solid var(--line); font-size:15px; }
   .exp li:last-child { border-bottom:0; }
+  .exp .co { display:flex; align-items:center; gap:12px; }
+  .exp .logo { width:28px; height:28px; object-fit:contain; flex-shrink:0; }
   .exp b { color:var(--ink); font-weight:600; }
   .exp .what { color:var(--muted); font-size:14px; }
   .exp .when { color:var(--muted); font-size:14px; white-space:nowrap; }
 
   .chips { display:flex; flex-wrap:wrap; gap:8px; }
-  .chip { padding:5px 12px; border-radius:999px; background:var(--soft); color:var(--text); font-size:13.5px; }
-  .chip.cert { background:#fff; border:1px solid var(--line); }
+  .chip { padding:5px 12px; border-radius:999px; background:#fff; border:1px solid var(--line); color:var(--text); font-size:13.5px; }
+  .chip.cert { background:var(--accent-soft); border-color:var(--accent-line); color:var(--accent); font-weight:600; }
 
   footer { margin-top:56px; padding-top:20px; border-top:1px solid var(--line); display:flex; gap:18px; font-size:14px; color:var(--muted); }
-  footer a:hover { color:var(--ink); }
+  footer a:hover { color:var(--accent); }
 
   @media (max-width:520px) {
     main { padding-top:48px; }
     .head { gap:18px; }
     .head img { width:80px; height:80px; }
     h1 { font-size:26px; }
-    .exp li { flex-direction:column; gap:2px; }
+    .exp li { flex-direction:column; align-items:flex-start; gap:2px; }
+    .exp .when { padding-left:40px; }
   }
 </style>
 </head>
@@ -105,9 +108,9 @@
 
   <h2 class="split">경력 <span class="total">총 4년 3개월</span></h2>
   <ul class="exp">
-    <li><div><b>아이브코리아</b> <span class="what">· 백엔드 개발자</span></div><span class="when">2023.02 – 2026.05 · 3년 4개월</span></li>
-    <li><div><b>뉴럴웍스랩</b> <span class="what">· AI Engineer</span></div><span class="when">2021.06 – 2022.02 · 9개월</span></li>
-    <li><div><b>한국전자통신연구원</b> <span class="what">· 인턴</span></div><span class="when">2021.01 – 2021.02 · 2개월</span></li>
+    <li><div class="co"><img class="logo" src="assets/logo_ivekorea.jpg" alt=""><div><b>아이브코리아</b> <span class="what">· 백엔드 개발자</span></div></div><span class="when">2023.02 – 2026.05 · 3년 4개월</span></li>
+    <li><div class="co"><img class="logo" src="assets/logo_neuralworks.png" alt=""><div><b>뉴럴웍스랩</b> <span class="what">· AI Engineer</span></div></div><span class="when">2021.06 – 2022.02 · 9개월</span></li>
+    <li><div class="co"><img class="logo" src="assets/logo_etri.svg" alt=""><div><b>한국전자통신연구원</b> <span class="what">· 인턴</span></div></div><span class="when">2021.01 – 2021.02 · 2개월</span></li>
   </ul>
 
   <h2>기술 · 자격증</h2>
