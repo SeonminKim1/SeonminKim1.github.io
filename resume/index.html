@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>백엔드 개발자 김선민</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+  :root {
+    --ink: #111;
+    --text: #333;
+    --muted: #888;
+    --line: #e5e5e5;
+    --strong-line: #111;
+    --link: #111;
+    --font: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #fff; }
+  body {
+    font-family: var(--font); color: var(--text);
+    font-size: 10.5pt; line-height: 1.75; letter-spacing: -0.01em;
+    max-width: 210mm; margin: 0 auto; padding: 16mm 14mm;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  /* ---------- 헤더: 이름 · 연락처 · 링크 | 사진 ---------- */
+  .header { display: flex; align-items: center; gap: 7mm; }
+  .header-main { flex: 1; min-width: 0; }
+  .header h1 { margin: 0 0 6px; font-size: 24pt; font-weight: 700; color: var(--ink); letter-spacing: 0.04em; line-height: 1.3; }
+  .contact { display: flex; flex-wrap: wrap; gap: 4px 18px; color: #666; font-size: 10pt; }
+  .contact span, .contact a { display: inline-flex; align-items: center; gap: 4px; }
+  .contact svg { width: 13px; height: 13px; stroke: #aaa; fill: none; stroke-width: 1.8; }
+  .links { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 10pt; }
+  .links a { display: inline-flex; align-items: center; gap: 4px; color: var(--ink); font-weight: 500;
+             border-bottom: 1px solid #bbb; line-height: 1.4; }
+  .links svg { width: 12px; height: 12px; stroke: #555; fill: none; stroke-width: 2; }
+  .photo { flex: none; width: 34mm; height: 34mm; border-radius: 50%; overflow: hidden;
+           background: #f2f2f2; display: flex; align-items: center;
+           justify-content: center; color: #bbb; font-size: 9pt; }
+  /* 원본이 정사각형 상반신 사진이라 얼굴 쪽으로 살짝 확대해 맞춤 */
+  .photo img { width: 100%; height: 100%; object-fit: cover; display: block;
+               transform: scale(1.45); transform-origin: 47% 24%; }
+
+  .intro { margin: 8mm 0 0; padding-top: 6mm; border-top: 1px solid var(--line); color: var(--ink); font-size: 11pt; line-height: 1.75; }
+
+  /* ---------- 섹션 ---------- */
+  section { margin-top: 10mm; }
+  h2 { margin: 0; padding-bottom: 10px; border-bottom: 1.5px solid var(--strong-line);
+       font-size: 14pt; font-weight: 700; color: var(--ink); }
+  h2 small { margin-left: 6px; font-size: 10.5pt; font-weight: 500; color: var(--muted); }
+
+  /* 회사 / 학교 / 활동 블록 */
+  .entry { display: grid; grid-template-columns: 13mm 1fr; column-gap: 4mm; margin-top: 6mm; }
+  .entry + .entry { margin-top: 8mm; }
+  .logo { width: 10mm; height: 10mm; border-radius: 6px; overflow: hidden; display: flex;
+          align-items: center; justify-content: center; margin-top: 3px; }
+  .logo img { width: 100%; height: 100%; object-fit: contain; }
+  .logo.boxed { background: #f4f4f4; border: 1px solid #eee; }
+  .logo.boxed img { width: 80%; height: 80%; }
+  .logo.boxed svg { width: 72%; height: 72%; stroke: #333; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .org { font-size: 12pt; font-weight: 700; color: var(--ink); display: flex; align-items: center; gap: 5px; line-height: 1.5; }
+  .org img.verified { width: 15px; height: 15px; }
+  .meta { font-size: 10pt; color: #555; line-height: 1.6; }
+  .meta i { font-style: normal; display: inline-block; width: 1px; height: 11px; background: #ccc; margin: 0 9px; vertical-align: -1px; }
+  .entry-head { padding-bottom: 10px; }
+  .entry-head.ruled { border-bottom: 1px solid var(--line); }
+
+  /* 프로젝트 블록 */
+  .project { margin-top: 4mm; break-inside: avoid; }
+  .project + .project { margin-top: 10mm; }
+  .project h3 { margin: 0; font-size: 11.5pt; font-weight: 700; color: var(--ink); line-height: 1.5; }
+  .project .meta { font-size: 10.5pt; margin-bottom: 8px; }
+  .project p, .desc p { margin: 0; font-size: 10pt; color: #444; }
+  .project ul, .desc ul { margin: 0; padding: 0; list-style: none; font-size: 10pt; color: #444; }
+  .project li, .desc li { position: relative; padding-left: 0.9em; }
+  .project li::before { content: "•"; position: absolute; left: 0; }
+  .desc li::before { content: "•"; position: absolute; left: 0; }
+  .desc { margin-top: 8px; }
+  /* 프로젝트 제목 | 기간 한 줄 */
+  .phead { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+  .pdate { flex: none; font-size: 10pt; color: #777; font-variant-numeric: tabular-nums; }
+  /* 성과 수치: 굵게, 핵심 3개(.hl)만 연한 형광펜 */
+  .project li strong { color: var(--ink); font-weight: 650; }
+  .project li strong.hl { padding: 0 1px;
+    background: linear-gradient(transparent 55%, #fdf0b5 55%);
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .meta a.repo { border-bottom: 1px solid #bbb; color: var(--ink); }
+  .project code { font-family: inherit; font-size: inherit; color: var(--ink); }
+  .desc a { border-bottom: 1px solid #bbb; color: var(--ink); }
+
+
+  /* 자격증 · 대외활동 · 학력: 압축 행 */
+  .rows li { display: flex; justify-content: space-between; gap: 4mm; }
+  .rows b { color: var(--ink); font-weight: 650; }
+  .act + .act { margin-top: 3mm; }
+  .act h4 { margin: 0; font-size: 10.5pt; font-weight: 700; color: var(--ink); line-height: 1.5; }
+  .act h4 .detail { margin-left: 6px; font-weight: 400; color: #444; }
+  .project.first { margin-top: 0; }
+  /* 링크 표기 통일: 이름 ↗ */
+  a.ext { margin-left: 6px; font-size: 9pt; font-weight: 400; color: #555; border-bottom: 1px solid #bbb; white-space: nowrap; }
+
+  /* 2페이지 첫 프로젝트 옆 회사 로고: 인쇄(PDF)에서만 표시 */
+  .cont-logo { display: none; }
+  @media print {
+    .project.pbreak { position: relative; }
+    .cont-logo { display: flex; position: absolute; left: -17mm; top: 0; }
+  }
+  section.misc .entry + .entry { margin-top: 5mm; }
+  section.misc .desc { margin-top: 4px; }
+
+  .about-text + .about-text { margin-top: 3mm; }
+  .about-text { margin: 4mm 0 0; font-size: 10.5pt; color: var(--ink); line-height: 1.75; }
+
+  @page { size: A4; margin: 14mm 0 14mm; }
+  @media print {
+    body { padding: 0 14mm; max-width: none; }
+    .project { break-inside: avoid; }
+    .phead, .project p, .entry-head { break-after: avoid; }
+    .pbreak { break-before: page; }
+    section.pbreak { margin-top: 0; }  /* 1p: Lambda까지 / 2p: Django~ETRI / 3p: 개인 프로젝트~ */
+    .project li, .entry-head { break-inside: avoid; }
+    .project li:last-child { break-before: avoid; }
+    h2 { break-after: avoid; }
+  }
+  @media (max-width: 600px) {
+    body { padding: 20px 16px; }
+    .header { flex-direction: column-reverse; align-items: flex-start; }
+    .photo { width: 30mm; height: 30mm; }
+    .entry { grid-template-columns: 40px 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 헤더 ===== -->
+<header class="header">
+  <div class="header-main">
+    <h1>김선민</h1>
+    <div class="contact">
+      <a href="mailto:yubi5050@naver.com"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg>yubi5050@naver.com</a>
+    </div>
+    <div class="links">
+      <a href="https://yubi5050.tistory.com/"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>기술 블로그</a>
+      <a href="https://github.com/SeonminKim1"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>GitHub</a>
+      <a href="https://planet-utensil-8d7.notion.site/b3b347b9722482cb9e6f81a3968c4b06?source=copy_link"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>사내 세미나 발표 자료</a>
+      <a href="../portfolio/"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>협업 포트폴리오</a>
+    </div>
+  </div>
+  <!-- 이미지(사진·로고)는 루트 _assets/ 공용 -->
+  <div class="photo"><img src="../assets/이력서_사진.png" alt="증명사진" onerror="this.parentNode.textContent='사진'"></div>
+</header>
+
+<p class="intro">4년 차 백엔드 개발자 김선민입니다. 수년간 운영된 리워드 앱·어드민 서비스의 레거시 백엔드를 FastAPI로 재구축하고, 약 200GB의 데이터를 마이그레이션해 새로운 아키텍처 기반의 서비스 전환을 완수했습니다. 이후 프로젝트 설계 규칙을 AI 도구에 적용하여 개발 프로세스를 가속화하고, 빠르게 확장되는 팀 내 코드의 일관성을 효율적으로 관리했습니다. 이 밖에도 웹 중개 플랫폼의 백엔드를 구축하며 다양한 비동기 처리와 10만 건 이상의 쿠폰 지급 시스템을 설계하였고, 공통으로 쓰이는 서비스를 서버리스 형태로 분리·구축하여 서비스 간 장애를 격리하고 독립적인 운영 체계를 마련했습니다. 나아가 Kubernetes 리소스를 코드로 제어했던 경험과 최근 CKA 취득을 더해 클라우드 아키텍처 기반의 이해도도 높였습니다.</p>
+
+<!-- ===== 경력 ===== -->
+<section>
+  <h2>경력<small>4년 3개월</small></h2>
+
+  <div class="entry split">
+    <div class="logo"><img src="../assets/logo_ivekorea.jpg" alt=""></div>
+    <div>
+      <div class="entry-head ruled">
+        <div class="org">주식회사 아이브코리아</div>
+        <div class="meta">2023.02 - 2026.05 (3년 4개월)<i></i>정규직<i></i>백엔드 개발자<i></i>대리</div>
+      </div>
+
+      <div class="project">
+        <div class="phead"><h3>FastAPI 기반 리워드 앱 백엔드 전면 재구축 및 대규모 데이터 마이그레이션</h3><span class="pdate">2025.01 - 2026.05</span></div>
+        <p>사용 기술 : FastAPI, MySQL, SQLAlchemy, AWS, Docker</p>
+        <p>주요 업무 :</p>
+        <ul>
+          <li>'퀘스트마인' 앱/어드민 백엔드 FastAPI 기반 전면 재구축 및 Jenkins·AWS ECR 기반 컨테이너 배포 파이프라인 구축</li>
+          <li>50개 이상의 운영 DB 스키마 재설계, 구·신 ID 매핑 테이블 기반 이전 스크립트로 <strong class="hl">약 200GB(약 900만 건)</strong> 데이터 이전 및 출시 당일 컷오버 수행</li>
+          <li>행 잠금·데드락 재시도로 보상 중복 지급 방지 / <strong>10만 건 이상</strong> 쿠폰의 안정적인 배치 기반 지급 설계</li>
+          <li>아키텍처·설계 원칙을 Rules 문서로 표준화하고 AI 도구 기반 PRD→Spec 파이프라인을 구축해, 2인 환경에서도 <strong>30여 개 도메인</strong>의 코드 일관성과 안정적 확장 기반 확보</li>
+          <li>API 버저닝 및 최소 지원 버전 정책 운영을 통한 앱 하위 버전 호환성 유지 및 구버전 API 유지보수 부담 최소화</li>
+        </ul>
+      </div>
+
+      <div class="project">
+        <div class="phead"><h3>AWS Lambda 기반의 서버리스 공통 파일 처리 및 OCR 서비스 구축</h3><span class="pdate">2023.05 - 2026.05</span></div>
+        <p>사용 기술 : Python, Lambda, AWS SAM, Chalice (Serverless)</p>
+        <p>주요 업무 :</p>
+        <ul>
+          <li>AWS Chalice 기반 서버리스 공통 서비스(파일 업로드/리사이징, OCR)를 구축해 <strong>내부 3개 서비스</strong>에 도입·전환하고, Jenkins·AWS SAM 기반 IaC CI/CD 구성</li>
+          <li>Presigned URL 기반 2단계 업로드 및 Lambda@Edge 실시간 이미지 리사이징(실패 시 원본 반환) 아키텍처 설계</li>
+          <li>OCR Lambda의 배포 방식을 zip Layer 3개 조합 관리 구조에서 단일 Docker 이미지로 전환해 버전 충돌 문제를 제거하고 의존성 관리 단순화</li>
+        </ul>
+      </div>
+
+      <div class="project pbreak">
+        <div class="logo cont-logo"><img src="../assets/logo_ivekorea.jpg" alt=""></div>
+        <div class="phead"><h3>Django 기반 오프라인 광고 중개 플랫폼 백엔드 구축</h3><span class="pdate">2023.02 - 2024.06</span></div>
+        <p>사용 기술 : Python(Django, Reflex), PostgreSQL, RabbitMQ, Celery, AWS</p>
+        <p>주요 업무 :</p>
+        <ul>
+          <li>옥외광고 중개 플랫폼 '찾아옥외'의 1:N:N(매체 그룹-매체-주소) 계층형 도메인 모델링 및 다중 매체 묶음 견적·캠페인 상태 관리·프로모션 등 핵심 비즈니스 로직 개발</li>
+          <li>대량 지도 마커(15,000개 이상) API의 쿼리 병목 최적화 및 반경 기반 조회·페이지네이션 구조 제안·구현으로 응답 속도 <strong class="hl">50% 이상 단축 (약 6초 → 3초 이내)</strong></li>
+          <li>RabbitMQ·Celery 기반 비동기 처리 파이프라인 구축 (매체 노출/클릭수 집계, SMS·이메일 발송 및 웹훅 이력 적재)</li>
+          <li>포트원 결제 웹훅 재조회 검증·멱등 처리로 안전한 결제 흐름 구현 및 도메인 중요도 대비 테스트 비용 기준으로 우선순위를 정해 총 <strong>200개 이상</strong> 단위 테스트 구축</li>
+          <li>Reflex 기반 내부 어드민(회원가입 승인·CSV 매체 일괄 등록 등) 구축 및 2회 이상 반복되는 운영 요청의 빠른 기능화·가이드 문서화로 팀 대응 비용 최소화</li>
+        </ul>
+      </div>
+
+      <div class="project">
+        <div class="phead"><h3>PHP 레거시 광고 시스템 운영 및 제휴사 연동 프로세스 개선</h3><span class="pdate">2024.07 - 2024.12</span></div>
+        <p>사용 기술 : PHP, Notion</p>
+        <p>주요 업무 :</p>
+        <ul>
+          <li>PHP 레거시 광고 시스템 운영·유지보수 (버그 수정, 기능 개선)</li>
+          <li>특정 담당자 의존도가 높던 신규 제휴사 연동 프로세스를 통합 가이드로 수개월 간 검증·정착시켜 연동 리드타임 <strong class="hl">80% 단축 (15일 → 3일 이내)</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="entry">
+    <div class="logo"><img src="../assets/logo_neuralworks.png" alt=""></div>
+    <div>
+      <div class="entry-head ruled">
+        <div class="org">뉴럴웍스랩 주식회사 </div>
+        <div class="meta">2021.06 - 2022.02 (9개월)<i></i>정규직<i></i>AI Engineer</div>
+      </div>
+      <div class="project">
+        <div class="phead"><h3>Kubernetes Python Client 기반 인프라 제어 및 상태 관리 시스템 구축</h3><span class="pdate">2021.06 - 2022.02</span></div>
+        <p>사용 기술 : Docker, Kubernetes, FastAPI, MongoDB</p>
+        <p>주요 업무 :</p>
+        <ul>
+          <li>K8s Python Client 기반 Service·Deployment 동적 생성 및 배포 실패 시 롤백 처리로 고아 리소스 방지 구현</li>
+          <li>K8s Watch 스트림으로 배포·중지·삭제 상태를 MongoDB에 실시간 동기화해 클러스터와 DB 간 상태 정합성 유지</li>
+          <li>Docker Python SDK 기반 추론 컨테이너 동적 생성·회수 아키텍처 PoC 및 기술 검증</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="entry">
+    <div class="logo"><img src="../assets/logo_etri.svg" alt=""></div>
+    <div>
+      <div class="entry-head ruled">
+        <div class="org">한국전자통신연구원 </div>
+        <div class="meta">2021.01 - 2021.02 (2개월)<i></i>인턴</div>
+      </div>
+      <div class="project">
+        <div class="phead"><h3>Python 및 PyQt5 기반의 시계열 데이터 분석 SW 설계 및 개발</h3><span class="pdate">2021.01 - 2021.02</span></div>
+        <p>사용 기술 : Python, PyQt(GUI)</p>
+        <p>개발 내용</p>
+        <ul>
+          <li>시계열 데이터 분석 소프트웨어의 요구사항 분석 및 기능 정의서·플로우차트 설계</li>
+          <li>PyQt 기반 데스크톱 GUI 구현 및 시계열 데이터 분석·연산 모듈 개발</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 사이드 프로젝트 ===== -->
+<section class="pbreak">
+  <h2>사이드 프로젝트</h2>
+  <div class="entry">
+    <div class="logo boxed"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M7.5 9.5l3 2.5-3 2.5M13 15h3.5"/></svg></div>
+    <div>
+      <div class="project first">
+        <div class="phead"><h3>Claude Code 스킬 기반 SDD 개발 툴킷 구축<a class="ext" href="https://github.com/SeonminKim1/ai-shared-dev-toolkit">GitHub ↗</a></h3><span class="pdate">2026.10 - 2026.11</span></div>
+        <p>사용 기술 : Claude Code(Custom Skills, gstack)</p>
+        <p>주요 업무 :</p>
+        <ul>
+          <li>실무 30여 개 도메인에 정착시킨 AI 개발 방식(Rules 문서·PRD→Spec)을 SDD(Spec-Driven Development)로 확장</li>
+          <li>레이어별 규칙과 생성·검증 스킬을 담은 FastAPI 초기화 템플릿(<code>sdd-init-fastapi</code>) 구축</li>
+          <li>React·TypeScript 퀴즈 웹앱을 gstack 스킬로 기획부터 웹 배포까지 1인 개발<a class="ext" href="https://quiz-noriteo.netlify.app/">데모 ↗</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 자격증 · 대외활동 · 학력 ===== -->
+<section class="misc">
+  <h2>자격증 · 대외활동 · 학력</h2>
+  <div class="entry">
+    <div class="logo boxed"><img src="../assets/icon_cert.png" alt=""></div>
+    <div>
+      <div class="org">자격증</div>
+      <div class="desc">
+        <ul class="rows">
+          <li><span><b>CKA</b> (Certified Kubernetes Administrator)<a class="ext" href="https://www.credly.com/badges/26188951-bb9a-4745-bc12-6b4e0b8ba780">Verify ↗</a></span><span class="pdate">2026.09</span></li>
+          <li><span><b>AWS SAA</b> (Solutions Architect – Associate)<a class="ext" href="https://www.credly.com/badges/adb543c7-82b9-4020-a360-ddc98e3e4865">Verify ↗</a></span><span class="pdate">2026.08</span></li>
+          <li><span><b>KT Cloud Associate</b></span><span class="pdate">2026</span></li>
+          <li><span>SQLD · 정보처리기사 · ADsP</span><span class="pdate">2018 - 2024</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="entry">
+    <div class="logo boxed"><img src="../assets/icon_etc.png" alt=""></div>
+    <div>
+      <div class="org">대외활동</div>
+      <div class="act desc">
+        <div class="phead"><h4>2025 파이콘 준비위원회</h4><span class="pdate">2025.01 - 2025.09</span></div>
+        <ul>
+          <li>세션 발표 자료 검토 및 연사자 커뮤니케이션</li>
+          <li>세션 운영 표준 매뉴얼 작성, 행사 당일 세션 운영 및 현장 체어 진행</li>
+        </ul>
+      </div>
+      <div class="act desc">
+        <div class="phead"><h4>네이버 부스트캠프 AI Tech 멘토</h4><span class="pdate">2021.07 - 2023.12</span></div>
+        <ul>
+          <li>AI Vision / NLP Competition 강좌 및 대회 검수</li>
+          <li>5개 기수(2~6기) 연속 수강생 코드 리뷰 및 멘토링 진행</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="entry">
+    <div class="logo boxed"><svg viewBox="0 0 24 24"><path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5v4.5c3 2.2 8 2.2 11 0v-4.5M21.5 9.5v5"/></svg></div>
+    <div>
+      <div class="org">학력</div>
+      <div class="act desc">
+        <div class="phead"><h4>한성대학교 <span class="detail">컴퓨터공학과 학사 졸업</span></h4><span class="pdate">2014.03 - 2021.02</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 이런 개발자입니다 ===== -->
+<section>
+  <h2>이런 개발자입니다</h2>
+  <p class="about-text">저는 우연히 알게 된 <b>'헤맨 만큼 내 땅이다'</b>라는 말을 참 좋아합니다. 문제의 원인을 찾기 위해 로그 속을 헤맬 때나 막막한 일을 마주해 어디서부터 풀어 나갈지 모를 때, 이 말을 되새기며 작은 헤맴부터 하나씩 해결해 나갔습니다. 그 시간이 땅을 넓히고 단단하게 해 줄 거라 생각하며 묵묵히 나아갔고, 멀게만 느껴지던 일도 어느새 시야에 들어와 결국 해낼 수 있었습니다.</p>
+  <p class="about-text">다만 이렇게 넓힌 땅이 저 혼자만의 것으로 남지 않았으면 했습니다. 그래서 알게 된 것들을 세미나와 블로그로 나누며 동료들이 헤매더라도 조금 더 가치 있는 방향으로 향하기를 바랬습니다. 부스트캠프 멘토로 다섯 기수의 멘티들에게 경험을 나누고, 파이콘 준비위원회에서 더 많은 사람이 파이썬을 즐길 수 있도록 행사를 도운 것도 같은 마음이었습니다.</p> 
+  <p class="about-text">저는 누군가의 헤맴이 조금 덜 막막하도록 곁에서 돕고, 그렇게 나눈 것이 팀의 힘으로 쌓이게 하는 개발자가 되고 싶습니다.</p>
+</section>
+</body>
+</html>
+  
